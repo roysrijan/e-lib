@@ -1,5 +1,5 @@
 "use client";
-import { Globe, Lightbulb, Search, Cog, ArrowUp, Download } from "lucide-react";
+import { Globe, Lightbulb, Search, Cog, ArrowUp } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import TypingDots from "./TypingDots";
 import NavButtons from "./NavButtons";
@@ -47,7 +47,6 @@ export default function ChatBox() {
     });
 
     const data = await response.json();
-    console.log(data);
     const obj = {
       id: messages.length + 2,
       sender: "assistant",
