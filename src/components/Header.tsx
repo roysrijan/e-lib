@@ -5,7 +5,7 @@ import { User } from "lucide-react";
 
 export default function Header() {
   return (
-    <header className="w-full flex items-center justify-between pl-14 px-6 py-4 bg-transparent text-white">
+    <div className="w-full flex items-center justify-between pl-14 px-6 py-4 bg-transparent text-white">
       {/* Left-side (icons or logo can go here) */}
       <div className="flex items-center space-x-6"></div>
 
@@ -16,6 +16,6 @@ export default function Header() {
           <User />
         </div>
       </div>
-    </header>
+    </div>
   );
 }

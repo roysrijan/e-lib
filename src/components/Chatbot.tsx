@@ -1,5 +1,5 @@
 "use client";
-import { Globe, Lightbulb, Search, Cog, ArrowUp } from "lucide-react";
+import { Globe, Lightbulb, Search, Cog, ArrowUp, Download } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import TypingDots from "./TypingDots";
 import NavButtons from "./NavButtons";
@@ -57,9 +57,14 @@ export default function ChatBox() {
     };
     const keywords = ["case", "tax", "citation", "law", "court"];
     if (keywords.some((word) => inputValue.toLowerCase().includes(word))) {
-      obj.source =
-        "https://lawgistics-sys.github.io/lawgistics/docs/" +
-        (data?.sources?.[0]?.metadata?.source || "");
+      let source = data?.sources?.[0]?.metadata?.source || "";
+
+      // If 'question' is present in the source, replace the extension with '.docx'
+      if (source.includes("question")) {
+        source = source.replace(/\.\w+$/, ".docx"); // replace extension with .docx
+      }
+
+      obj.source = "https://lawgistics-sys.github.io/lawgistics/docs/" + source;
       obj.sourceContent = data?.sources?.[0]?.page_content;
     }
     setLoading(false);

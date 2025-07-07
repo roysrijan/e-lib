@@ -33,11 +33,16 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Background />
-        <div className="flex flex-col min-h-screen relative">
-          <Header />
-          <div className="flex flex-1">
+        <div className="flex flex-col h-screen relative">
+          {/* HEADER */}
+          <div className="shrink-0">
+            <Header />
+          </div>
+
+          {/* MAIN BODY */}
+          <div className="flex flex-1 overflow-hidden">
             <Sidebar />
-            <div className="flex w-full flex-1 rounded-t-3xl flex-wrap relative bg-[#23232380] mr-20">
+            <div className="flex flex-1 rounded-t-3xl flex-wrap relative bg-[#23232380] mr-20 overflow-auto">
               <div className="relative w-full flex-1 flex items-center justify-center z-10">
                 {children}
               </div>
