@@ -58,7 +58,7 @@ export default function ChatBox() {
     const keywords = ["case", "tax", "citation", "law", "court"];
     if (keywords.some((word) => inputValue.toLowerCase().includes(word))) {
       obj.source =
-        "https://roysrijan.github.io/chatbot/" +
+        "https://lawgistics-sys.github.io/lawgistics/docs/" +
         (data?.sources?.[0]?.metadata?.source || "");
       obj.sourceContent = data?.sources?.[0]?.page_content;
     }
