@@ -19,7 +19,8 @@ export default function ChatBox() {
       id: 1,
       sender: "assistant",
       text: "Hi there! I'm your AI assistant—how can I support you today?",
-      source: '',
+      source: "",
+      sourceContent: "",
     },
   ]);
   useEffect(() => {
@@ -31,7 +32,8 @@ export default function ChatBox() {
       id: messages.length + 1,
       sender: "user",
       text: inputValue.replace(/^[\s\n]+/, ""),
-      source: '',
+      source: "",
+      sourceContent: "",
     };
     setMessages((prev) => [...prev, newMessage]);
     setInputValue("");
@@ -56,7 +58,8 @@ export default function ChatBox() {
       id: messages.length + 2,
       sender: "assistant",
       text: data?.answer,
-      source: '',
+      source: "",
+      sourceContent: "",
     };
 
     const keywords = ["case", "tax", "citation", "law", "court"];
@@ -65,7 +68,6 @@ export default function ChatBox() {
         "https://lawgistics-sys.github.io/lawgistics/docs/" +
         (data?.sources?.[0]?.metadata?.source || "");
       obj.sourceContent = data?.sources?.[0]?.page_content;
-
     }
     setLoading(false);
     return obj;
@@ -80,7 +82,7 @@ export default function ChatBox() {
             ref={idx === messages.length - 1 ? messagesEndRef : null}
             className={`py-2 rounded pr-6 ${
               msg.sender === "assistant" ? "text-left" : "text-right"
-              }`}
+            }`}
           >
             {msg.text}
             {msg.source && (
