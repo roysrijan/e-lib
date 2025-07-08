@@ -144,7 +144,7 @@ export default function ChatBox() {
           <div className="relative">
             <textarea
               className="w-full h-full resize-none bg-transparent outline-none border-none focus:outline-none focus:border-none text-white mx-2 min-h-full flex flex-1 "
-              placeholder="Ask Your Right..."
+              placeholder="Ask Your Right...."
               value={inputValue.replace(/^[\s\n]+/, "")}
               onChange={(e) => setInputValue(e.target.value)}
               onKeyDown={(e) => {
