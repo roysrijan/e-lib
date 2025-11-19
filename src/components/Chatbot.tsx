@@ -1,9 +1,10 @@
 "use client";
-import { Globe, Lightbulb, Search, Cog, ArrowUp } from "lucide-react";
+import { Globe, Lightbulb, Search, Cog, ArrowUp, Paperclip } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import TypingDots from "./TypingDots";
 import NavButtons from "./NavButtons";
 import Logo from "./Logo";
+import { uploadFile } from "@/app/api/chat/upload";
 interface Messages {
   id: number;
   sender: string;
@@ -11,6 +12,7 @@ interface Messages {
   source: string;
   sourceContent: string;
 }
+
 
 export default function ChatBox() {
   const messagesEndRef = useRef<HTMLDivElement | null>(null); // 1. Add ref
@@ -20,6 +22,39 @@ export default function ChatBox() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+   const handleUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    try {
+      const res = await uploadFile(file);
+
+      const newMessage = {
+        id: messages.length + 1,
+        sender: "user",
+        text: `📄 Uploaded File: ${file.name}`,
+        source: "",
+        sourceContent: "",
+      };
+
+      setMessages((prev) => [...prev, newMessage]);
+
+      console.log("File uploaded successfully:", res);
+    } catch (error) {
+      const errorMsg = {
+        id: messages.length + 1,
+        sender: "assistant",
+        text: "❌ File upload failed. Please try again.",
+        source: "",
+        sourceContent: "",
+      };
+
+      setMessages((prev) => [...prev, errorMsg]);
+      console.error("Upload failed:", error);
+    }
+  };
+
   const handleSendMessage = async () => {
     if (!inputValue.trim()) return;
     const newMessage = {
@@ -155,15 +190,31 @@ export default function ChatBox() {
               }}
             />
             {/* Floating Buttons Centered and Overlapping */}
+            
             <div className="absolute left-1/2 bottom-0 translate-x-[-50%] translate-y-15 flex space-x-2 z-10 bg-[#333333]">
-              <button className="shadow-lg rounded-full p-2 hover:bg-gray-100 transition">
-                <Globe size={20} />
+              <div className="relative group">
+                   <input
+                      type="file"
+                      id="hiddenFileInput"
+                      className="hidden"
+                      onChange={handleUpload}
+                    />
+              <button className="shadow-lg rounded-full p-2 hover:bg-gray-400 transition"
+                 onClick={() => document.getElementById("hiddenFileInput")?.click()}
+              >
+                <Paperclip size={20} />
               </button>
+                <span className="absolute top-full left-1/2 -translate-x-1/2 mt-1
+               whitespace-nowrap text-l text-white bg-black shadow px-2 py-1 rounded
+               opacity-0 group-hover:opacity-100 transition">
+                  Upload files and more
+                </span>
+              </div>
               <button className="shadow-lg rounded-full p-2 hover:bg-gray-100 transition">
                 <Lightbulb size={20} />
               </button>
               <button className="shadow-lg rounded-full p-2 hover:bg-gray-100 transition">
-                <Cog size={20} />
+                <Globe size={20} />
               </button>
               <button className="shadow-lg rounded-full p-2 hover:bg-gray-100 transition">
                 <Search size={20} />
