@@ -1,5 +1,5 @@
 "use client";
-import { Globe, Lightbulb, Search, Cog, ArrowUp, Paperclip } from "lucide-react";
+import { Globe, Lightbulb, Search, ArrowUp, Paperclip } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import TypingDots from "./TypingDots";
 import NavButtons from "./NavButtons";
