@@ -3,7 +3,7 @@
 import { NextRequest } from "next/server";
 
 const INGEST_URL =
-  process.env.NEXT_PUBLIC_INGEST_UPLOAD_URL?.trim() || "http://18.205.162.89:8010/upload";
+  process.env.NEXT_PUBLIC_INGEST_UPLOAD_URL?.trim() || "http://18.205.162.89:8020/upload";
 
 export async function POST(req: NextRequest) {
   try {
