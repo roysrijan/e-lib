@@ -1,15 +1,46 @@
-export async function POST(req: Request) {
-  const { query } = await req.json();
+import { NextRequest, NextResponse } from 'next/server';
 
-  const res = await fetch("http://ec2-18-205-162-89.compute-1.amazonaws.com:8080/query", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({ query }),
-  });
+export async function POST(req: NextRequest) {
+  console.log('🚀 /api/chat HIT');
+  
+  try {
+    const formData = await req.formData();
+    const query = formData.get('query') as string;
+    const file = formData.get('file') as File | null;
+    
+    console.log('Query:', query);
+    console.log('File:', file?.name || 'NONE');
 
-  const data = await res.json();
+    // Forward to FastAPI backend
+    const backendData = {
+      query: query,
+      session_id: 'web-session'
+    };
 
-  return Response.json(data);
+    const backendRes = await fetch('http://18.205.162.89:8010/api/chat', {
+      method: 'POST',
+      body: formData,  // Send the original formData with file
+    });
+
+    console.log('Backend status:', backendRes.status);
+    
+    if (!backendRes.ok) {
+      throw new Error(`Backend error: ${backendRes.status}`);
+    }
+
+    const data = await backendRes.json();
+    console.log('Backend response OK:', data);
+
+    return NextResponse.json(data);
+    
+  } catch (error: any) {
+    console.error('❌ ERROR:', error.message);
+    return NextResponse.json(
+      { 
+        answer: 'Backend not responding. Check FastAPI on port 8000.', 
+        sources: [] 
+      }, 
+      { status: 500 }
+    );
+  }
 }
