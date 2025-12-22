@@ -11,11 +11,6 @@ export async function POST(req: NextRequest) {
     console.log('Query:', query);
     console.log('File:', file?.name || 'NONE');
 
-    // Forward to FastAPI backend
-    const backendData = {
-      query: query,
-      session_id: 'web-session'
-    };
 
     const backendRes = await fetch('http://18.205.162.89:8010/api/chat', {
       method: 'POST',
