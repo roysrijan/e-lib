@@ -121,7 +121,7 @@ import {
  * If not set, defaults to "/upload" (only use that if you actually proxy in front).
  */
 const UPLOAD_URL =
-    process.env.NEXT_PUBLIC_INGEST_UPLOAD_URL?.trim() || "/upload";
+    process.env.NEXT_PUBLIC_INGEST_UPLOAD_URL?.trim() || "/api/doc";
 
 export default function UploadPage() {
     const [file, setFile] = useState<File | null>(null);

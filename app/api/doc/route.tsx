@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     // Preserve headers so multipart boundaries remain intact.
     const forwarded = await fetch(INGEST_URL, {
       method: "POST",
-      body: await req.body,
+      body: await req.formData(),
     });
 
     const text = await forwarded.text();
