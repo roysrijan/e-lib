@@ -153,6 +153,7 @@ export default function UploadPage() {
         try {
             const form = new FormData();
             form.append("file", file, file.name);
+            form.append("user_id", "srijan");  // add user_id
 
             // POST directly to ingest server
             const res = await fetch(UPLOAD_URL, {
